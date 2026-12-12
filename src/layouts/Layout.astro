@@ -23,6 +23,7 @@ const {
 const rawPath = Astro.url.pathname;
 const cleanPath = rawPath === '/' ? '/' : (rawPath.endsWith('/') ? rawPath : `${rawPath}/`);
 const finalCanonical = canonicalUrl || `${SITE_URL}${cleanPath}`;
+const metaDesc = description.length > 160 ? `${description.slice(0, 157).replace(/\s+\S*$/, '')}...` : description;
 const GA_ID = 'G-YWR88SQ5EM';
 const ogImage = `${SITE_URL}/og-image.png`;
 const robots = noindex
@@ -35,7 +36,7 @@ const robots = noindex
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>{title}</title>
-  <meta name="description" content={description} />
+  <meta name="description" content={metaDesc} />
   <link rel="canonical" href={finalCanonical} />
   <meta name="robots" content={robots} />
 
@@ -76,7 +77,7 @@ const robots = noindex
   <meta property="og:type" content="website" />
   <meta property="og:url" content={finalCanonical} />
   <meta property="og:title" content={title} />
-  <meta property="og:description" content={description} />
+  <meta property="og:description" content={metaDesc} />
   <meta property="og:site_name" content="InHand." />
   <meta property="og:locale" content="en_IN" />
   <meta property="og:image" content={ogImage} />
@@ -89,10 +90,11 @@ const robots = noindex
   <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content={title} />
-  <meta name="twitter:description" content={description} />
+  <meta name="twitter:description" content={metaDesc} />
   <meta name="twitter:image" content={ogImage} />
   <meta name="twitter:image:alt" content="InHand Financial Calculators for India" />
 
+  <style is:global>.ad-slot-wrapper:has(ins.adsbygoogle[data-ad-status^="unfill"]) { display: none !important; }</style>
   <!-- Schema.org Structured Data -->
   {schemaJson && (
     <script type="application/ld+json" set:html={JSON.stringify(schemaJson)} />
@@ -108,41 +110,113 @@ const robots = noindex
   </main>
   <Footer />
 
-  <!-- AdSense Document-Order Queue Initialization & Unfilled Collapse -->
+  <!-- AdSense Document-Order Queue, Lazy Below-Fold Mount & Unfilled Collapse -->
   <script is:inline>
     (function() {
-      function pushAds() {
-        var ads = document.querySelectorAll('ins.adsbygoogle:not([data-adsbygoogle-status])');
-        for (var i = 0; i < ads.length; i++) {
-          try {
-            (window.adsbygoogle = window.adsbygoogle || []).push({});
-          } catch (e) {}
-        }
-      }
-      if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', pushAds);
-      } else {
-        pushAds();
+      function hideIfUnfilled(ins) {
+        var st = (ins.getAttribute('data-ad-status') || '').toLowerCase();
+        var wrapper = ins.closest('.ad-slot-wrapper');
+        if (!wrapper) return;
+        if (st === 'filled') wrapper.style.display = '';
+        else if (st === 'unfilled' || st === 'unfill-optimized' || st.indexOf('unfill') === 0) wrapper.style.display = 'none';
       }
 
+      var statusObserver = null;
       try {
-        var observer = new MutationObserver(function(mutations) {
-          mutations.forEach(function(mutation) {
-            if (mutation.type === 'attributes' && mutation.attributeName === 'data-ad-status') {
-              var target = mutation.target;
-              if (target.getAttribute('data-ad-status') === 'unfilled') {
-                var wrapper = target.closest('.ad-slot-wrapper');
-                if (wrapper) {
-                  wrapper.style.display = 'none';
-                }
-              }
+        statusObserver = new MutationObserver(function(mutations) {
+          for (var i = 0; i < mutations.length; i++) {
+            var m = mutations[i];
+            if (m.type === 'attributes' && m.attributeName === 'data-ad-status') {
+              hideIfUnfilled(m.target);
             }
-          });
-        });
-        document.querySelectorAll('ins.adsbygoogle').forEach(function(ins) {
-          observer.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+          }
         });
       } catch (err) {}
+
+      function observeAdOutcome(ins) {
+        hideIfUnfilled(ins);
+        if (statusObserver && !ins.dataset.observed) {
+          ins.dataset.observed = '1';
+          statusObserver.observe(ins, { attributes: true, attributeFilter: ['data-ad-status'] });
+        }
+      }
+
+      var pushScheduled = false;
+      function pushInOrder(attemptsLeft) {
+        var ads = document.querySelectorAll('ins.adsbygoogle');
+        var retryNeeded = false;
+        for (var i = 0; i < ads.length; i++) {
+          var ins = ads[i];
+          if (ins.dataset.pushed === '1' || ins.getAttribute('data-adsbygoogle-status')) {
+            observeAdOutcome(ins);
+            continue;
+          }
+          var rect = ins.getBoundingClientRect();
+          if (rect.width <= 0) {
+            retryNeeded = true;
+            continue;
+          }
+          ins.dataset.pushed = '1';
+          try {
+            (window.adsbygoogle = window.adsbygoogle || []).push({});
+            observeAdOutcome(ins);
+          } catch (e) {}
+        }
+        if (retryNeeded && attemptsLeft > 0 && !pushScheduled) {
+          pushScheduled = true;
+          requestAnimationFrame(function() {
+            pushScheduled = false;
+            pushInOrder(attemptsLeft - 1);
+          });
+        }
+      }
+
+      function mountLazyAd(wrapper) {
+        if (!wrapper || wrapper.getAttribute('data-ad-lazy') !== '1') return;
+        wrapper.removeAttribute('data-ad-lazy');
+        var ins = document.createElement('ins');
+        ins.className = 'adsbygoogle block mx-auto text-center';
+        ins.style.display = 'block';
+        ins.setAttribute('data-ad-client', wrapper.getAttribute('data-ad-client') || 'ca-pub-7164999486301748');
+        ins.setAttribute('data-ad-slot', wrapper.getAttribute('data-ad-slot') || '5213571252');
+        var fmt = wrapper.getAttribute('data-ad-format') || 'auto';
+        ins.setAttribute('data-ad-format', fmt);
+        if (wrapper.getAttribute('data-full-width-responsive') === 'true') {
+          ins.setAttribute('data-full-width-responsive', 'true');
+        }
+        wrapper.appendChild(ins);
+        pushInOrder(120);
+      }
+
+      function initAds() {
+        pushInOrder(360);
+        var lazyWrappers = document.querySelectorAll('[data-ad-lazy="1"]');
+        if (!lazyWrappers.length) return;
+        if ('IntersectionObserver' in window) {
+          var io = new IntersectionObserver(function(entries) {
+            for (var i = 0; i < entries.length; i++) {
+              if (entries[i].isIntersecting) {
+                io.unobserve(entries[i].target);
+                mountLazyAd(entries[i].target);
+              }
+            }
+          }, { rootMargin: '300px 0px' });
+          for (var j = 0; j < lazyWrappers.length; j++) {
+            io.observe(lazyWrappers[j]);
+          }
+        } else {
+          for (var k = 0; k < lazyWrappers.length; k++) {
+            mountLazyAd(lazyWrappers[k]);
+          }
+        }
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', initAds);
+      } else {
+        initAds();
+      }
+      window.addEventListener('load', function() { pushInOrder(120); });
     })();
   </script>
 </body>

@@ -1,0 +1,27 @@
+# InHand Salary Calculator India
+
+> Precision Indian in-hand salary calculator comparing New Tax Regime (FY 2025–26 / FY 2026–27) vs Old Tax Regime, EPF, Professional Tax, HRA exemption, Gratuity, SIP, and Home Loan EMI. Instant browser-side math with zero sign-up.
+
+## Core Calculators
+- [In-Hand Salary & CTC Calculator](https://salary.shivrajsinh.in/): Compare monthly take-home under New vs Old Tax Regime.
+- [New vs Old Tax Regime Calculator](https://salary.shivrajsinh.in/tools/new-vs-old-tax-regime-calculator/): Side-by-side FY 2026–27 slab and deduction comparison.
+- [HRA Exemption Calculator](https://salary.shivrajsinh.in/tools/hra-exemption-calculator/): Metro vs non-metro Section 10(13A) HRA calculation.
+- [Gratuity Calculator India](https://salary.shivrajsinh.in/tools/gratuity-calculator/): Payment of Gratuity Act formula based on tenure and last drawn salary.
+- [Step-Up SIP Calculator](https://salary.shivrajsinh.in/tools/sip-calculator/): Mutual fund compounding with annual step-up percentage.
+- [Home Loan EMI Calculator](https://salary.shivrajsinh.in/tools/home-loan-emi/): Monthly EMI, total interest, and prepayment amortization.
+- [Salary Hike Percentage Calculator](https://salary.shivrajsinh.in/tools/salary-hike/): Compute hike percentage and revised monthly in-hand pay.
+
+## Popular CTC Package Breakdowns
+- [All In-Hand Salary Breakdowns](https://salary.shivrajsinh.in/in-hand-salary/): Complete directory from 1 LPA to 5 Crore CTC.
+- [All Income Tax Guides](https://salary.shivrajsinh.in/income-tax/): Tax liability tables from 5 Lakh to 2 Crore income.
+- [10 LPA In-Hand Salary India](https://salary.shivrajsinh.in/in-hand-salary/10-lpa/): Monthly take-home and zero-tax New Regime math.
+- [12 LPA In-Hand Salary India](https://salary.shivrajsinh.in/in-hand-salary/12-lpa/): Section 87A rebate and EPF breakdown.
+- [15 LPA In-Hand Salary India](https://salary.shivrajsinh.in/in-hand-salary/15-lpa/): Monthly net pay and tax slabs.
+- [20 LPA In-Hand Salary India](https://salary.shivrajsinh.in/in-hand-salary/20-lpa/): Old vs New Regime savings comparison.
+- [30 LPA In-Hand Salary India](https://salary.shivrajsinh.in/in-hand-salary/30-lpa/): High-bracket CTC breakdown.
+- [1 Crore CTC In-Hand Salary](https://salary.shivrajsinh.in/in-hand-salary/1-cr/): Surcharge and net monthly pay calculation.
+
+## Optional
+- [Govt Jobs & 7th Pay Salary Portal](https://jobs.shivrajsinh.in/): Gujarat, Maharashtra & Central govt jobs and calculators.
+- [US H-1B Salaries Database](https://h1b.shivrajsinh.in/): U.S. DOL LCA wage records by employer and role.
+- [BijliMeter India](https://bijli.shivrajsinh.in/): Indian DISCOM electricity bill and solar calculators.

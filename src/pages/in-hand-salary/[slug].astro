@@ -73,8 +73,8 @@ const schema = buildGraph([
 ]);
 ---
 <Layout
-  title={`₹${slab.label} In-Hand Salary: ${monthlyInHandStr}/Month Take-Home (FY 2025–26 & 2026–27)`}
-  description={`${slab.label} CTC = ${monthlyInHandStr}/month in-hand (${inHandPct}% take-home). New Regime: ₹${Math.round(data.monthlyTax).toLocaleString('en-IN')}/mo tax. Full EPF, Professional Tax & TDS breakdown included.`}
+  title={`${slab.label} In-Hand Salary Per Month (${monthlyInHandStr}/mo) — FY 2026–27`}
+  description={`${slab.label} CTC gives ${monthlyInHandStr}/month in-hand salary (${inHandPct}% take-home, ${formatINR(annualInHand)}/yr) under New Tax Regime FY 2026–27. Full EPF, PT & New vs Old Regime breakdown.`}
   canonicalUrl={pageUrl}
   schemaJson={schema}
 >
@@ -174,14 +174,17 @@ const schema = buildGraph([
     <!-- Hub Bridges -->
     <HubBridges monthlyInHand={data.monthlyTakeHome} />
 
-    <!-- Mid-Page AdSlot -->
-    <AdSlot slot="5213571252" format="horizontal" />
+    <!-- Mid-Page AdSlot (eager for viewability after calculator + editorial breakdown) -->
+    <AdSlot slot="5213571252" format="auto" lazy={false} />
 
     <!-- Detailed FAQs Section for Rich Google Search Snippets -->
     <FaqSection
       faqs={faqs}
       heading={`Frequently Asked Questions about ${slab.label} CTC`}
     />
+
+    <!-- In-Content AdSlot between FAQs and Slabs Grid -->
+    <AdSlot slot="8460038937" format="auto" lazy={true} />
 
     <!-- Prev / Next slab navigation for crawl depth -->
     <nav class="my-8 flex flex-col sm:flex-row gap-3" aria-label="Adjacent salary slabs">
@@ -221,6 +224,6 @@ const schema = buildGraph([
     </p>
 
     <!-- Bottom AdSlot -->
-    <AdSlot slot="6237686340" format="horizontal" />
+    <AdSlot slot="6237686340" format="auto" lazy={true} />
   </div>
 </Layout>

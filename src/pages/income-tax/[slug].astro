@@ -71,8 +71,8 @@ const schema = buildGraph([
 ---
 
 <Layout
-  title={`Income Tax on ${slab.label} Salary FY 2025–26 | New vs Old`}
-  description={`Tax on a ${slab.label} salary is ${formatINR(newTax.totalTax)} under the New Regime (${formatINR(newTax.monthlyTax)}/mo TDS). Slab-wise breakdown vs the Old Regime.`}
+  title={`Income Tax on ${slab.label} Salary (FY 2026–27) | New vs Old`}
+  description={`Calculate income tax on ${slab.label} salary under New vs Old Regime (FY 2026–27). Check slab-wise tax, ₹75,000 standard deduction & monthly TDS.`}
   canonicalUrl={pageUrl}
   schemaJson={schema}
 >
@@ -210,6 +210,9 @@ const schema = buildGraph([
     <!-- Hub Bridges -->
     <HubBridges monthlyInHand={Math.round((slab.income - newTax.totalTax) / 12)} />
 
+    <!-- Mid-Page Eager AdSlot -->
+    <AdSlot slot="5213571252" format="auto" lazy={false} />
+
     <!-- Cross-cluster bridge: tax page -> in-hand salary page -->
     <section class="my-10 bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
       <h2 class="text-xl font-bold text-slate-900 mb-3">
@@ -232,6 +235,9 @@ const schema = buildGraph([
         </a>
       </div>
     </section>
+
+    <!-- Pre-FAQ AdSlot -->
+    <AdSlot slot="8460038937" format="auto" lazy={true} />
 
     <!-- Visible FAQs (mirrors the FAQPage schema in <head>) -->
     <FaqSection
@@ -275,6 +281,6 @@ const schema = buildGraph([
     </p>
 
     <!-- Bottom AdSlot -->
-    <AdSlot slot="6237686340" format="horizontal" />
+    <AdSlot slot="6237686340" format="auto" lazy={true} />
   </div>
 </Layout>
