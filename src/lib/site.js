@@ -10,7 +10,7 @@ export const ORG_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
 
 /** Bump when tax rules or calculation logic change — drives dateModified. */
-export const CONTENT_UPDATED = '2026-09-17';
+export const CONTENT_UPDATED = '2026-12-12';
 
 export const CONTENT_UPDATED_LABEL = new Date(CONTENT_UPDATED).toLocaleDateString('en-IN', {
   day: 'numeric',

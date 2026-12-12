@@ -15,8 +15,8 @@ const faqs = [
     answer: 'The standard deduction under the New Tax Regime is \u20B975,000 for salaried employees and pensioners, up from \u20B950,000 under the Old Regime.'
   },
   {
-    question: 'Is a salary of \u20B97.75 Lakhs completely tax-free under the New Regime?',
-    answer: 'Yes. A gross salary of \u20B97,75,000 receives a \u20B975,000 standard deduction, bringing taxable income to \u20B97,00,000. Under Section 87A, taxable income up to \u20B97 Lakhs receives a full rebate, resulting in \u20B90 tax payable.'
+    question: 'Is a salary of \u20B912.75 Lakhs completely tax-free under the New Regime?',
+    answer: 'Yes. A gross salary of \u20B912,75,000 receives a \u20B975,000 standard deduction, bringing taxable income to \u20B912,00,000. Under Section 87A, taxable income up to \u20B912 Lakhs receives a rebate of up to \u20B960,000, resulting in \u20B90 tax payable (FY 2025-26 and FY 2026-27).'
   },
   {
     question: 'How is in-hand salary calculated from annual CTC?',
@@ -150,12 +150,13 @@ const schema = buildGraph([
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200">
-              <tr><td class="py-2 px-4">Up to ₹3,00,000</td><td class="py-2 px-4 font-semibold text-emerald-600">Nil (0%)</td><td class="py-2 px-4">Basic Exemption Limit</td></tr>
-              <tr><td class="py-2 px-4">₹3,00,001 to ₹7,00,000</td><td class="py-2 px-4 font-semibold">5%</td><td class="py-2 px-4">100% Tax Rebate under §87A (Effective 0 tax)</td></tr>
-              <tr><td class="py-2 px-4">₹7,00,001 to ₹10,00,000</td><td class="py-2 px-4 font-semibold">10%</td><td class="py-2 px-4">Marginal relief applicable between 7L and 7.27L</td></tr>
-              <tr><td class="py-2 px-4">₹10,00,001 to ₹12,00,000</td><td class="py-2 px-4 font-semibold">15%</td><td class="py-2 px-4">Standard Deduction ₹75,000 applied first</td></tr>
-              <tr><td class="py-2 px-4">₹12,00,001 to ₹15,00,000</td><td class="py-2 px-4 font-semibold">20%</td><td class="py-2 px-4">Lower than Old Regime 30% slab</td></tr>
-              <tr><td class="py-2 px-4">Above ₹15,00,000</td><td class="py-2 px-4 font-semibold text-rose-600">30%</td><td class="py-2 px-4">+ Surcharge (if income > 50 Lakhs) + 4% Cess</td></tr>
+              <tr><td class="py-2 px-4">Up to ₹4,00,000</td><td class="py-2 px-4 font-semibold text-emerald-600">Nil (0%)</td><td class="py-2 px-4">Basic exemption limit</td></tr>
+              <tr><td class="py-2 px-4">₹4,00,001 to ₹8,00,000</td><td class="py-2 px-4 font-semibold">5%</td><td class="py-2 px-4">Fully covered by the §87A rebate if taxable income is up to ₹12 lakh</td></tr>
+              <tr><td class="py-2 px-4">₹8,00,001 to ₹12,00,000</td><td class="py-2 px-4 font-semibold">10%</td><td class="py-2 px-4">Rebate up to ₹60,000: salary up to ₹12.75 lakh pays ₹0</td></tr>
+              <tr><td class="py-2 px-4">₹12,00,001 to ₹16,00,000</td><td class="py-2 px-4 font-semibold">15%</td><td class="py-2 px-4">Marginal relief just above ₹12 lakh</td></tr>
+              <tr><td class="py-2 px-4">₹16,00,001 to ₹20,00,000</td><td class="py-2 px-4 font-semibold">20%</td><td class="py-2 px-4">Standard deduction ₹75,000 applied first</td></tr>
+              <tr><td class="py-2 px-4">₹20,00,001 to ₹24,00,000</td><td class="py-2 px-4 font-semibold">25%</td><td class="py-2 px-4">Added by Finance Act 2025</td></tr>
+              <tr><td class="py-2 px-4">Above ₹24,00,000</td><td class="py-2 px-4 font-semibold text-rose-600">30%</td><td class="py-2 px-4">+ Surcharge (if income > 50 Lakhs) + 4% Cess</td></tr>
             </tbody>
           </table>
         </div>

@@ -21,7 +21,7 @@ const BANDS = [
     audience:
       'two-to-five year experience bands in software engineering, analytics, sales and core engineering roles',
     note:
-      'This is the band where TDS starts to bite. Crossing the ₹7 Lakh taxable threshold ends the Section 87A rebate, so a small CTC increase here can produce a disproportionate jump in monthly tax.'
+      'Under the New Regime, cash salary up to about ₹12.75 Lakh is tax-free after the ₹75,000 standard deduction and the Section 87A rebate, so in this band EPF and Professional Tax are usually the only deductions and the main lever is the basic-pay share that sets your PF.'
   },
   {
     max: 2000000,

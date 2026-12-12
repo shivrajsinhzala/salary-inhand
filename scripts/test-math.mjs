@@ -6,29 +6,31 @@ import { calculateSIP, calculateStepUpSIP } from '../src/lib/math/sip.js';
 
 console.log('🧪 Starting mathematical verification tests...\n');
 
-// Test 1: New Regime Standard Deduction & Section 87A Rebate
+// Test 1: New Regime standard deduction & Section 87A rebate (FY 2025-26 / 2026-27)
 {
-  // Under ₹7.75 Lakhs gross: taxable is ₹7,00,000 => tax is 0!
-  const res = calculateNewRegimeTax(775000);
+  // ₹12.75 Lakh gross: taxable ₹12,00,000 => tax 0 after the up-to-₹60,000 rebate
+  const res = calculateNewRegimeTax(1275000);
   assert.strictEqual(res.standardDeduction, 75000, 'Standard deduction should be ₹75,000');
-  assert.strictEqual(res.taxableIncome, 700000, 'Taxable income should be ₹7,00,000');
-  assert.strictEqual(res.totalTax, 0, 'Tax on ₹7.75L should be ₹0 after 87A rebate');
-  console.log('✅ Test 1 Passed: 7.75 Lakhs has ₹0 tax in New Tax Regime');
+  assert.strictEqual(res.taxableIncome, 1200000, 'Taxable income should be ₹12,00,000');
+  assert.strictEqual(res.rawTax, 60000);
+  assert.strictEqual(res.totalTax, 0, 'Tax on ₹12.75L should be ₹0 after 87A rebate');
+  console.log('✅ Test 1 Passed: 12.75 Lakhs has ₹0 tax in New Tax Regime');
 }
 
-// Test 2: New Regime 12 Lakhs Gross
+// Test 2: New Regime marginal relief and a normal slab case
 {
-  const res = calculateNewRegimeTax(1200000);
-  assert.strictEqual(res.taxableIncome, 1125000);
-  // Slabs:
-  // 3L - 7L = 4L * 5% = 20,000
-  // 7L - 10L = 3L * 10% = 30,000
-  // 10L - 11.25L = 1.25L * 15% = 18,750
-  // Total raw tax = 68,750. Cess = 4% = 2,750. Total = 71,500
-  assert.strictEqual(res.rawTax, 68750);
-  assert.strictEqual(res.healthEducationCess, 2750);
-  assert.strictEqual(res.totalTax, 71500);
-  console.log('✅ Test 2 Passed: 12 Lakhs gross has exactly ₹71,500 tax in New Tax Regime');
+  // Taxable ₹12,10,000: raw 61,500, but tax capped at the ₹10,000 above ₹12L; +4% cess
+  const mr = calculateNewRegimeTax(1285000);
+  assert.strictEqual(mr.rawTax, 61500);
+  assert.strictEqual(mr.taxAfterRebate, 10000);
+  assert.strictEqual(mr.totalTax, 10400);
+  // ₹16L gross, taxable ₹15,25,000: 20,000 + 40,000 + 48,750 = 1,08,750; cess 4,350
+  const res = calculateNewRegimeTax(1600000);
+  assert.strictEqual(res.taxableIncome, 1525000);
+  assert.strictEqual(res.rawTax, 108750);
+  assert.strictEqual(res.rebate87A, 0);
+  assert.strictEqual(res.totalTax, 113100);
+  console.log('✅ Test 2 Passed: marginal relief at ₹12.85L and ₹1,13,100 tax on ₹16L');
 }
 
 // Test 3: CTC 12 LPA Salary Decomposition

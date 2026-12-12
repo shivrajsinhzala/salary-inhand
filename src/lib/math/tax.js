@@ -1,18 +1,20 @@
 /**
  * Tax computation engine for Indian Income Tax
- * Supports New Tax Regime (Budget 2024/2025/2026) and Old Tax Regime
+ * Supports New Tax Regime (Finance Act 2025, unchanged by Budget 2026) and Old Tax Regime
  */
 
 export const STANDARD_DEDUCTION_NEW = 75000;
 export const STANDARD_DEDUCTION_OLD = 50000;
 
 export const NEW_REGIME_SLABS = [
-  { min: 0, max: 300000, rate: 0 },
-  { min: 300000, max: 700000, rate: 0.05 },
-  { min: 700000, max: 1000000, rate: 0.10 },
-  { min: 1000000, max: 1200000, rate: 0.15 },
-  { min: 1200000, max: 1500000, rate: 0.20 },
-  { min: 1500000, max: Infinity, rate: 0.30 }
+  // FY 2025-26 onwards (Finance Act 2025), unchanged for FY 2026-27 (Budget 2026)
+  { min: 0, max: 400000, rate: 0 },
+  { min: 400000, max: 800000, rate: 0.05 },
+  { min: 800000, max: 1200000, rate: 0.10 },
+  { min: 1200000, max: 1600000, rate: 0.15 },
+  { min: 1600000, max: 2000000, rate: 0.20 },
+  { min: 2000000, max: 2400000, rate: 0.25 },
+  { min: 2400000, max: Infinity, rate: 0.30 }
 ];
 
 export const OLD_REGIME_SLABS = [
@@ -48,14 +50,14 @@ export function calculateNewRegimeTax(grossSalary) {
     }
   }
 
-  // Section 87A Rebate in New Regime:
-  // Full rebate if Taxable Income <= ₹7,00,000 (up to ₹25,000)
+  // Section 87A rebate in the New Regime (FY 2025-26 onwards):
+  // full rebate (up to ₹60,000) if taxable income <= ₹12,00,000; just above that,
+  // marginal relief caps the tax at the income in excess of ₹12,00,000.
   let rebate87A = 0;
-  if (taxableIncome <= 700000) {
-    rebate87A = rawTax;
-  } else if (taxableIncome > 700000 && taxableIncome <= 727777) {
-    // Marginal relief under Section 87A
-    const excessIncome = taxableIncome - 700000;
+  if (taxableIncome <= 1200000) {
+    rebate87A = Math.min(rawTax, 60000);
+  } else {
+    const excessIncome = taxableIncome - 1200000;
     if (rawTax > excessIncome) {
       rebate87A = rawTax - excessIncome;
     }
