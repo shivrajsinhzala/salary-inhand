@@ -7,7 +7,8 @@ const NAV = [
   { href: '/income-tax/', label: 'Income Tax', match: (p) => p.startsWith('/income-tax') },
   { href: '/tools/home-loan-emi/', label: 'Loan EMI', match: (p) => p.startsWith('/tools/home-loan-emi') },
   { href: '/tools/sip-calculator/', label: 'Step-Up SIP', match: (p) => p.startsWith('/tools/sip-calculator') },
-  { href: '/tools/salary-hike/', label: 'Salary Hike', match: (p) => p.startsWith('/tools/salary-hike') }
+  { href: '/tools/salary-hike/', label: 'Salary Hike', match: (p) => p.startsWith('/tools/salary-hike') },
+  { href: '/blog/', label: 'Guides', match: (p) => p.startsWith('/blog') }
 ];
 
 const links = NAV.map(item => ({ ...item, active: item.match(currentPath) }));

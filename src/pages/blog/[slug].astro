@@ -1,0 +1,79 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import FaqSection from '../../components/FaqSection.astro';
+import { POSTS, formatDate, readMinutes, postHtml } from '../../data/posts.mjs';
+import { SITE_URL, ORG_ID, WEBSITE_ID, buildGraph, breadcrumbSchema } from '../../lib/site.js';
+
+/** One blog post: src/data/posts/<slug>.json (written by the daily content agent, see ~/ai-brain/content). */
+export function getStaticPaths() {
+  return POSTS.map((post) => ({ params: { slug: post.slug }, props: { post } }));
+}
+const { post } = Astro.props;
+const url = `${SITE_URL}/blog/${post.slug}/`;
+const faqs = (post.faq || []).map((f) => ({ question: f.q, answer: f.a }));
+const more = POSTS.filter((p) => p.slug !== post.slug).slice(0, 4);
+const related = [
+  ...(post.related || []),
+  ...more.map((p) => ({ href: `/blog/${p.slug}/`, label: p.h1 || p.title })),
+  { href: '/blog/', label: 'All salary and tax guides' }
+];
+const schema = buildGraph([
+  {
+    '@type': 'Article',
+    '@id': `${url}#article`,
+    headline: post.h1 || post.title,
+    description: post.description,
+    url,
+    mainEntityOfPage: url,
+    inLanguage: 'en-IN',
+    datePublished: post.published,
+    dateModified: post.modified || post.published,
+    author: { '@id': ORG_ID },
+    publisher: { '@id': ORG_ID },
+    isPartOf: { '@id': WEBSITE_ID }
+  },
+  ...(faqs.length
+    ? [{
+        '@type': 'FAQPage',
+        '@id': `${url}#faq`,
+        mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.question, acceptedAnswer: { '@type': 'Answer', text: f.answer } }))
+      }]
+    : []),
+  breadcrumbSchema([
+    { name: 'Home', path: '/' },
+    { name: 'Blog', path: '/blog/' },
+    { name: post.h1 || post.title, path: `/blog/${post.slug}/` }
+  ])
+]);
+---
+<Layout title={post.title} description={post.description} schemaJson={schema}>
+  <article class="container max-w-3xl py-8">
+    <nav class="text-xs text-slate-500 mb-4"><a href="/" class="hover:text-teal-700">Home</a> / <a href="/blog/" class="hover:text-teal-700">Blog</a></nav>
+    <p class="text-xs font-bold uppercase tracking-wider text-teal-700 mb-2">{post.category || 'Salary and tax'}</p>
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-3">{post.h1 || post.title}</h1>
+    <p class="text-xs text-slate-400 mb-6">Published {formatDate(post.published)}{post.modified && post.modified !== post.published ? ` · Updated ${formatDate(post.modified)}` : ''} · {readMinutes(post)} min read</p>
+    <p class="text-lg text-slate-700 leading-relaxed mb-8">{post.lede}</p>
+    <div class="post-body text-slate-700 leading-relaxed" set:html={postHtml(post.body)} />
+    {post.sources?.length > 0 && (
+      <section class="post-body mt-10">
+        <h2>Sources</h2>
+        <ul>{post.sources.map((s) => <li><a href={s.url} rel="nofollow noopener" target="_blank">{s.label}</a></li>)}</ul>
+      </section>
+    )}
+    {faqs.length > 0 && <div class="mt-10"><FaqSection faqs={faqs} /></div>}
+    <section class="mt-10 p-6 bg-white border border-slate-200 rounded-2xl">
+      <h2 class="text-lg font-bold text-slate-900 mb-3">Keep reading</h2>
+      <ul class="space-y-1.5 text-sm">{related.map((r) => <li><a href={r.href} class="text-teal-700 hover:underline">{r.label}</a></li>)}</ul>
+    </section>
+  </article>
+</Layout>
+<style is:global>
+  .post-body h2 { font-size: 1.35rem; font-weight: 800; color: #0f172a; margin: 2rem 0 .75rem; }
+  .post-body h3 { font-size: 1.1rem; font-weight: 700; color: #0f172a; margin: 1.5rem 0 .5rem; }
+  .post-body p { margin: 0 0 1rem; }
+  .post-body ul, .post-body ol { margin: 0 0 1rem 1.25rem; }
+  .post-body ul { list-style: disc; } .post-body ol { list-style: decimal; }
+  .post-body li { margin: .3rem 0; }
+  .post-body a { color: #0f766e; text-decoration: underline; }
+  .post-body strong { color: #0f172a; }
+</style>

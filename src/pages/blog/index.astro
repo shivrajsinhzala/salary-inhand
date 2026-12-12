@@ -1,0 +1,24 @@
+---
+import Layout from '../../layouts/Layout.astro';
+import { POSTS, formatDate, readMinutes } from '../../data/posts.mjs';
+import { buildGraph, breadcrumbSchema } from '../../lib/site.js';
+/** The blog hub: every published post, newest first. */
+const schema = buildGraph([breadcrumbSchema([{ name: 'Home', path: '/' }, { name: 'Blog', path: '/blog/' }])]);
+---
+<Layout title="Salary and Income Tax Guides for India | InHand Blog" description="Plain-English guides to Indian salaries: CTC vs in-hand pay, the new tax regime, PF, gratuity, HRA and salary slips, with worked examples in rupees." schemaJson={schema}>
+  <div class="container max-w-3xl py-8">
+    <h1 class="text-3xl font-extrabold text-slate-900 mb-3">Salary and tax guides</h1>
+    <p class="text-slate-600 mb-8">Worked examples for Indian salaried employees: what comes out of your CTC, how much tax you pay and how to read your payslip.</p>
+    {POSTS.length ? (
+      <ul class="divide-y divide-slate-200">
+        {POSTS.map((p) => (
+          <li class="py-5">
+            <a href={`/blog/${p.slug}/`} class="text-lg font-bold text-slate-900 hover:text-teal-700">{p.h1 || p.title}</a>
+            <p class="text-xs text-slate-400 mt-1">{formatDate(p.published)} · {readMinutes(p)} min read</p>
+            <p class="text-sm text-slate-600 mt-1">{p.description}</p>
+          </li>
+        ))}
+      </ul>
+    ) : <p>New guides are on the way.</p>}
+  </div>
+</Layout>
