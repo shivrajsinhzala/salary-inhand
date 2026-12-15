@@ -46,6 +46,16 @@ console.log('🧪 Starting mathematical verification tests...\n');
   console.log(`✅ Test 3 Passed: 12 LPA CTC breakdown verified (Monthly in-hand: ₹${res.monthlyTakeHome.toLocaleString('en-IN')})`);
 }
 
+// Test 3b: capped EPF uses the ₹25,000 wage ceiling in force from 17 September 2026
+{
+  const res = calculateSalaryBreakdown({ ctc: 1200000, basicPercent: 50, epfCap: true });
+  assert.strictEqual(res.employeePF, 36000, 'Capped employee PF is 12% of ₹25,000 x 12 = 36,000');
+  assert.strictEqual(res.employerPF, 36000);
+  const low = calculateSalaryBreakdown({ ctc: 400000, basicPercent: 50, epfCap: true });
+  assert.strictEqual(low.employeePF, 24000, 'Below the ceiling, PF is 12% of actual basic');
+  console.log('✅ Test 3b Passed: capped EPF is ₹3,000 a month');
+}
+
 // Test 4: Home Loan EMI
 {
   // 50 Lakhs loan at 8.5% for 20 years

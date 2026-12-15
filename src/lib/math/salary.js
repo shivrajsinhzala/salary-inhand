@@ -2,11 +2,18 @@ import { calculateNewRegimeTax, calculateOldRegimeTax } from './tax.js';
 import { calculateProfessionalTax } from './pt.js';
 
 /**
+ * Statutory EPF wage ceiling: ₹25,000 a month from 17 September 2026
+ * (S.O. 5109(E); it was ₹15,000 from September 2014), so capped PF is ₹3,000 a month.
+ */
+export const EPF_WAGE_CEILING = 25000;
+export const EPF_CAPPED_ANNUAL = EPF_WAGE_CEILING * 0.12 * 12;
+
+/**
  * Calculate complete in-hand salary breakdown from CTC
  * @param {object} options
  * @param {number} options.ctc - Annual Cost to Company (e.g. 1200000)
  * @param {number} [options.basicPercent=50] - Basic salary percentage of CTC (typically 40% or 50%)
- * @param {boolean} [options.epfCap=false] - Whether PF is capped at statutory limit (₹1,800/mo)
+ * @param {boolean} [options.epfCap=false] - Whether PF is capped at statutory limit (₹3,000/mo)
  * @param {string} [options.state='gujarat'] - State for professional tax
  * @param {string} [options.regime='new'] - 'new' or 'old'
  * @param {object} [options.deductions={}] - Old regime deductions (80C, 80D, HRA)
@@ -23,14 +30,14 @@ export function calculateSalaryBreakdown({
   const basicSalary = Math.round((annualCtc * basicPercent) / 100);
 
   // Provident Fund (EPF):
-  // If capped, ₹1,800 per month = ₹21,600 per year.
+  // If capped, ₹3,000 per month = ₹36,000 per year.
   // Otherwise 12% of basic salary.
   let employerPF = Math.round(basicSalary * 0.12);
   let employeePF = Math.round(basicSalary * 0.12);
 
   if (epfCap) {
-    employerPF = Math.min(employerPF, 21600);
-    employeePF = Math.min(employeePF, 21600);
+    employerPF = Math.min(employerPF, EPF_CAPPED_ANNUAL);
+    employeePF = Math.min(employeePF, EPF_CAPPED_ANNUAL);
   }
 
   // Gratuity: (15 / 26) * (Basic / 12) per year = ~4.8077% of Basic
