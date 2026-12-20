@@ -24,15 +24,15 @@ const pageUrl = `${SITE_URL}/tools/gratuity-calculator/`;
 const faqs = [
   {
     question: 'What is the statutory formula for Gratuity calculation in India?',
-    answer: 'For employees covered under the Payment of Gratuity Act, 1972: Gratuity = (15 × Last Drawn Basic Salary & DA × Completed Years of Service) ÷ 26. If additional months exceed 6 months, tenure is rounded up to the next full year.'
+    answer: 'Under the Code on Social Security, 2020 (effective 21 November 2025, replacing the Payment of Gratuity Act, 1972): Gratuity = (15 × Last Drawn Monthly Wages × Completed Years of Service) ÷ 26. Extra service beyond 6 months rounds up to the next full year. Under section 2(88), "wages" means Basic Pay + DA + retaining allowance, and if excluded allowances exceed 50% of total remuneration, the excess is added back to wages.'
   },
   {
     question: 'What is the minimum service requirement to receive gratuity?',
-    answer: 'Under the Payment of Gratuity Act, an employee must complete at least 5 years of continuous service (though courts recognize 4 years 240 days in specific 5-day-week organizations, and death/disability waives the 5-year rule).'
+    answer: 'Under the Code on Social Security, 2020, permanent employees need at least 5 years of continuous service (waived on death or disablement; working journalists qualify at 3 years). Fixed-term employees now qualify for pro-rata gratuity after 1 year of service under their contract.'
   },
   {
     question: 'How much gratuity amount is tax-free in India?',
-    answer: 'For private-sector employees covered under the Gratuity Act, statutory gratuity received up to ₹20,00,000 (₹20 Lakhs) is exempt from income tax under Section 10(10), under both New and Old Tax Regimes.'
+    answer: 'From tax year 2026-27, gratuity tax relief is under section 19(1) Table entries 5 and 6 of the Income-tax Act, 2025 (replacing Section 10(10) of the 1961 Act), in both New and Old Tax Regimes. Private-sector employees get up to ₹20,00,000 (₹20 lakh) lifetime tax-free (entry 5 for covered employees; entry 6 for non-covered employees using half a month’s 10-month average salary per completed year). Government employees’ gratuity is fully exempt under entries 3 and 4.'
   }
 ];
 
@@ -40,9 +40,9 @@ const schema = buildGraph([
   {
     '@type': 'WebApplication',
     '@id': `${pageUrl}#calculator`,
-    name: 'Gratuity Calculator India (Payment of Gratuity Act 1972)',
+    name: 'Gratuity Calculator India (Code on Social Security, 2020)',
     url: pageUrl,
-    description: 'Calculate eligible gratuity payout using the statutory 15/26 formula for 5+ years of service plus tax exemption limit check up to ₹20 Lakhs.',
+    description: 'Calculate eligible gratuity payout using the statutory 15/26 formula under the Code on Social Security, 2020 (5-year permanent / 1-year fixed-term rules, 50% wage add-back) and check ₹20 Lakh tax relief under Income-tax Act, 2025 s.19(1).',
     applicationCategory: 'FinanceApplication',
     operatingSystem: 'Any',
     isAccessibleForFree: true,
@@ -71,8 +71,8 @@ const schema = buildGraph([
 ---
 
 <Layout
-  title="Gratuity Calculator India (15/26 Act Formula) | InHand."
-  description="Calculate your eligible Gratuity payout after 5+ years of service in India using the Payment of Gratuity Act (15/26) formula and check ₹20 Lakh tax exemption."
+  title="Gratuity Calculator India (Code on Social Security, 2020) | InHand."
+  description="Calculate your eligible Gratuity payout under the Code on Social Security, 2020 (15/26 formula, 1-year fixed-term rule, 50% wage add-back) and check ₹20 Lakh tax relief under ITA 2025 s.19(1)."
   canonicalUrl={pageUrl}
   schemaJson={schema}
 >
@@ -87,13 +87,13 @@ const schema = buildGraph([
 
     <div class="mb-6">
       <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-teal-50 text-teal-800 mb-3 border border-teal-200/50">
-        Payment of Gratuity Act, 1972
+        Code on Social Security, 2020
       </span>
       <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
         Gratuity Calculator India
       </h1>
       <p class="text-sm sm:text-base text-slate-600 mt-2 max-w-2xl">
-        Compute your exact tax-free gratuity payout based on last drawn Basic Pay + DA and completed service years.
+        Compute your gratuity payout under the Code on Social Security, 2020 using last drawn monthly wages (Basic + DA, with 50% wage add-back) and check tax relief under Income-tax Act, 2025 s.19(1).
       </p>
     </div>
 
@@ -102,8 +102,9 @@ const schema = buildGraph([
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 my-8">
       <div class="lg:col-span-6 bg-white border border-slate-200 rounded-2xl p-6 shadow-sm space-y-5">
         <div>
-          <label for="gr-basic" class="block text-sm font-bold text-slate-900 mb-1.5">Last Drawn Monthly Basic Pay + DA (₹)</label>
+          <label for="gr-basic" class="block text-sm font-bold text-slate-900 mb-1.5">Last Drawn Monthly Wages — Basic + DA (₹)</label>
           <input id="gr-basic" type="number" step="1000" min="5000" max="5000000" value={initBasicDa} class="w-full px-4 py-2.5 rounded-xl border border-slate-200 text-base font-bold text-slate-900 bg-slate-50/50 tnum" />
+          <p class="text-[11px] text-slate-500 mt-1">Under Code on Social Security s.2(88), if allowances exceed 50% of total pay, add the excess back to wages.</p>
         </div>
         <div class="grid grid-cols-2 gap-4">
           <div>
@@ -118,8 +119,8 @@ const schema = buildGraph([
         <div>
           <label for="gr-covered" class="block text-xs font-bold text-slate-700 mb-1">Employer Coverage Status</label>
           <select id="gr-covered" class="w-full px-3 py-2.5 rounded-lg border border-slate-200 text-sm font-semibold bg-white">
-            <option value="yes">Covered under Gratuity Act (15 / 26 divisor, >6m rounds up)</option>
-            <option value="no">Not covered under Act (15 / 30 divisor, completed years)</option>
+            <option value="yes">Covered under Code on Social Security (15 / 26 divisor, &gt;6m rounds up — ITA s.19(1) Entry 5)</option>
+            <option value="no">Not covered under Code (15 / 30 divisor, completed years — ITA s.19(1) Entry 6)</option>
           </select>
         </div>
       </div>
@@ -128,11 +129,11 @@ const schema = buildGraph([
         <div class="bg-slate-900 text-white rounded-2xl p-7 shadow-lg border border-slate-800">
           <div class="text-xs font-semibold text-teal-400 uppercase tracking-wider mb-1">Estimated Gratuity Payable</div>
           <div id="gr-total" class="text-4xl font-extrabold text-white tnum">{formatINR(initGratuity)}</div>
-          <p id="gr-eligibility" class="text-xs text-emerald-300 mt-2">Eligible (tenure counts as {roundedYears} years under Gratuity Act).</p>
+          <p id="gr-eligibility" class="text-xs text-emerald-300 mt-2">Eligible (tenure counts as {roundedYears} years under Code on Social Security).</p>
 
           <div class="mt-6 pt-5 border-t border-slate-800 grid grid-cols-2 gap-4 text-xs">
             <div>
-              <span class="text-slate-400 block">Tax-Exempt Limit (Sec 10(10))</span>
+              <span class="text-slate-400 block">Tax-Exempt Limit (ITA 2025 s.19(1))</span>
               <strong id="gr-exempt" class="text-sm font-bold text-emerald-300 block mt-0.5 tnum">{formatINR(Math.min(initGratuity, 2000000))}</strong>
             </div>
             <div>
@@ -177,9 +178,11 @@ const schema = buildGraph([
     if (exEl) exEl.textContent = formatINR(Math.min(amount, 2000000));
     if (txEl) txEl.textContent = formatINR(Math.max(0, amount - 2000000));
     if (eligEl) {
-      eligEl.textContent = years < 5
-        ? `Under 5 completed years (${effectiveYears} counted yr) — statutory payout usually starts at 5 yrs continuous service.`
-        : `Eligible (tenure counts as ${effectiveYears} years; divisor ${divisor}).`;
+      eligEl.textContent = years < 1
+        ? `Under 1 completed year — statutory gratuity requires 1 yr for fixed-term employees or 5 yrs for permanent employees (waived on death/disablement).`
+        : years < 5
+          ? `Under 5 completed years (${effectiveYears} counted yr) — eligible if fixed-term (1+ yr under Code on Social Security); permanent employees need 5 yrs.`
+          : `Eligible (tenure counts as ${effectiveYears} years; divisor ${divisor}).`;
     }
   }
 
